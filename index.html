@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Memory game</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <h1>Memory Match</h1>
+            <p>Išbandyk savo atmintį!</p>
+        </header>
+
+        <section class="game-settings">
+
+            <div class="player-input">
+                <label for="player-name">Žaidėjo vardas:</label>
+                <input
+                    type="text"
+                    id="player-name"
+                    placeholder="Įvesk savo vardą"
+                    maxlength="20"
+                >
+            </div>
+
+            <div class="difficulty">
+                <label for="difficulty">Sudėtingumas:</label>
+
+                <select id="difficulty">
+                    <option value="easy">Lengvas – 10 porų</option>
+                    <option value="hard">Sunkus – 15 porų</option>
+                </select>
+            </div>
+            <button id="start-button">Pradėti žaidimą</button>
+        </section>
+
+        <section class="game-info">
+
+            <div class="info-item">
+                <span>Ėjimai</span>
+                <strong id="moves">0</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Laikas</span>
+                <strong id="timer">00:00</strong>
+            </div>
+
+            <div class="info-item">
+                <span>Rastos poros</span>
+                <strong id="pairs-found">0 / 10</strong>
+            </div>
+
+        </section>
+
+        <section
+            id="game-board"
+            class="game-board"
+            aria-label="Žaidimo kortelių lenta"
+        >
+        </section>
+
+        <section id="game-message" aria-live="polite">
+            <p>Įvesk vardą ir pradėk žaidimą!</p>
+        </section>
+
+        <section class="leaderboard">
+
+            <h2>Geriausi rezultatai</h2>
+
+            <ol id="leaderboard-list">
+                <li>Rezultatų dar nėra</li>
+            </ol>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
