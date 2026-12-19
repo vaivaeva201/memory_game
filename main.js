@@ -150,7 +150,6 @@ function createCard(symbol) {
 
     const cover = document.createElement("span");
     cover.className = "card-face card-front";
-    cover.textContent = "❄️";
     cover.setAttribute("aria-hidden", "true");
 
     const picture = document.createElement("span");
@@ -175,6 +174,21 @@ function buildBoard(pairs) {
     boardEl.innerHTML = "";
     boardEl.dataset.level = currentLevel;
     deck.forEach((symbol) => boardEl.appendChild(createCard(symbol)));
+}
+
+function showPlaceholder() {
+    const level = difficultySelect.value;
+    const count = LEVELS[level].pairs * 2;
+
+    boardEl.innerHTML = "";
+    boardEl.dataset.level = level;
+
+    for (let i = 0; i < count; i++) {
+        const slot = document.createElement("div");
+        slot.className = "card-slot";
+        slot.setAttribute("aria-hidden", "true");
+        boardEl.appendChild(slot);
+    }
 }
 
 function startGame() {
@@ -313,6 +327,7 @@ difficultySelect.addEventListener("change", () => {
     if (!playing) {
         totalPairs = LEVELS[difficultySelect.value].pairs;
         updatePairs();
+        showPlaceholder();
     }
 });
 
@@ -335,4 +350,5 @@ window.addEventListener("beforeunload", (e) => {
 
     updatePairs();
     renderLeaderboard();
+    showPlaceholder(); 
 })();

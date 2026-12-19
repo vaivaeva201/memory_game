@@ -198,6 +198,13 @@ button:focus-visible {
     transition: opacity 0.4s, transform 0.4s;
 }
 
+.card-slot {
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    border: 2px dashed rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+}
+
 .card-inner {
     position: absolute;
     inset: 0;
@@ -316,11 +323,11 @@ button:focus-visible {
     }
 
     .game-board[data-level="easy"] {
-        --cols: 7; 
+        --cols: 5; 
     }
 
     .game-board[data-level="hard"] {
-        --cols: 8; 
+        --cols: 6; 
     }
 
     .game-board {
@@ -335,6 +342,10 @@ button:focus-visible {
 
     .card-back img {
         border-radius: 5px;
+    }
+
+    .card-slot {
+        border-radius: 6px;
     }
 }
 
