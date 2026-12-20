@@ -37,6 +37,7 @@ const pairsEl = document.getElementById("pairs-found");
 const boardEl = document.getElementById("game-board");
 const messageEl = document.getElementById("game-message");
 const leaderboardEl = document.getElementById("leaderboard-list");
+const pauseButton = document.getElementById("pause-button");
 
 let firstCard = null;
 let secondCard = null;
@@ -49,6 +50,8 @@ let startTime = 0;
 let timerId = null;
 let currentPlayer = DEFAULT_NAME;
 let currentLevel = difficultySelect.value;
+let paused = false;
+let elapsedBeforePause = 0; 
 
 function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
