@@ -144,7 +144,6 @@ button:focus-visible {
     transform: scale(0.98);
 }
 
-/* ===== Informacija ===== */
 .game-info {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
